@@ -12,3 +12,8 @@ It depends on available domains. Signing off.
 
 Moving towards SEO, added a FAQ section and answered the question "What is dravio?" for users who might
 not know what we about. I pushed the code before I updated the devlogand surprisingly the wedsite did not update.
+
+29-Nov-26
+
+Fixed a few layout issues on mobile and a addeda License paragraph, though not
+finished. Signing out.

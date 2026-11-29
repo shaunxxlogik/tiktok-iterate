@@ -43,7 +43,7 @@ main{
     align-items: center;
 }
 
-.downloadBtn {
+#downloadBtn {
     /*controlling the inside of the button*/
     display: flex;
     flex-direction: row;
@@ -72,12 +72,12 @@ main{
     box-shadow: 0 10px var(--deep-purple);
 }
 
-.downloadBtn:hover {
+#downloadBtn:hover {
     box-shadow: 0 8px var(--deep-purple);
     top: 2px;
 }
 
-.downloadBtn:active {
+#downloadBtn:active {
     box-shadow: 0 0 var(--deep-purple);
     top: 10px;
 }
@@ -197,12 +197,6 @@ details > p {
     border-radius: 5%;
 
     box-shadow: 0.3em 0.3em 10px var(--dark-background);
-
-    transition: all 250ms ease 0s;
-}
-
-.card:hover {
-    transform: translateY(-10px);
 }
 
 .image{
@@ -246,7 +240,18 @@ hr {
     margin-top: 2em;
 }
 
+#license {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1em;
+}
 
+#license p {
+    text-align: center;
+    letter-spacing: 0.5px;
+}
 
 @media (max-width: 768px) {
     #Information {
@@ -254,7 +259,7 @@ hr {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        margin: 0 auto;
+        gap: 1em;
     }
 
     .card {
@@ -262,3 +267,4 @@ hr {
         margin: 0 auto;
     }
 }
+
