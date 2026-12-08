@@ -9,10 +9,10 @@ const footer =`
 
             <div class="footer-heading footer2">
                 <h3 class="footerheading">Company</h3>
-                <a href="#about"class="footertext">About</a>
+                <a href="index.html#about"class="footertext">About</a>
                 <a href="license.html" class="footertext">License</a>
                 <a href="policy.html" class="footertext">Privacy Policy</a>
-                <a href="#faq" class="footertext">FAQ</a>
+                <a href="index.html#faq" class="footertext">FAQ</a>
             </div>
 
             <div class="footer-heading footer3">

@@ -15,10 +15,20 @@ ul {
 h1 {
     display: flex;
     align-self: center;
-    font-size: 1.8em;
+    font-size: larger;
     margin: 1em auto;
 }
 
-body > p {
+h2 {
+    font-size: large;
+    margin: auto auto 1em;
+}
+
+p {
+    font-size: medium;
+}
+
+#date {
+    display: flex;
     align-self: center;
 }
