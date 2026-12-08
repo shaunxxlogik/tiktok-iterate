@@ -1,0 +1,24 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 160vh;
+}
+
+section {
+    padding: 1.8em;
+}
+
+ul {
+    margin-left: 1em;
+}
+
+h1 {
+    display: flex;
+    align-self: center;
+    font-size: 1.8em;
+    margin: 1em auto;
+}
+
+body > p {
+    align-self: center;
+}

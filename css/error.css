@@ -60,6 +60,7 @@ main {
     margin: auto;
 
     margin: 10px 0;
+    padding: 0.8em;
     text-transform: uppercase;
     font-family: var(--font);
     font-weight: 500;
@@ -119,6 +120,10 @@ p {
 
 a {
     color: var(--safe);
+}
+
+ul {
+    padding: 0.8em;
 }
 
 @media (max-width: 800px) {

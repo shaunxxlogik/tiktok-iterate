@@ -60,7 +60,7 @@
                         </div>
                                 
                         <figure class="figure">
-                            <img src="./icons/undraw_share-link_y9oh.svg" class="image" alt="tiktok illustration">
+                            <img src="./assets/dravio-illustration/dragon-holding-link-illustration.jpg" class="image" alt="tiktok illustration">
                         </figure>
 
                         <p>
@@ -84,7 +84,7 @@
                         </div>
                         
                         <figure class="figure">
-                            <img class="image" src="./icons/undraw_fill-the-blanks_lxuz.svg" alt="an illustration showing data on a web app">
+                            <img class="image" src="./assets/dravio-illustration/man-pasting-link-near-a-dragon-illustration.jpg" alt="an illustration showing data on a web app">
                         </figure>
 
                         <p>
@@ -109,7 +109,7 @@
                         </div>
                         
                         <figure class="figure">
-                            <img class="image" src="./icons/undraw_download_sa8g.svg" alt="an illustration of a man watching a phone that is displaying a download button">
+                            <img class="image" src="./assets/dravio-illustration/dragon-downloading-into-file-illustration.jpg" alt="an illustration of a man watching a phone that is displaying a download button">
                         </figure>
 
                         <p>
@@ -123,7 +123,7 @@
                 </section>
 
                 <section id="about">
-                    <h2 class="theTitle">What is dravio?</h2>
+                    <h2 class="title">What is dravio?</h2>
                     <p>
                         dravio is a free, ad-free web tool that lets you save public TikTok videos directly to your device for personal offline viewing. It works right in your browser with no app downloads, sign-ups, or extra clutter. Simply paste a public video link to download it in HD quality, without watermark, or as an MP3 audio file. Please respect creator rights and only download content you have permission to save for personal use.
                     </p>
@@ -160,6 +160,7 @@
                         </p>
                     </details>
                 </section>
+
             </main>
 
             <footer>
@@ -171,8 +172,11 @@
                         </div>
 
                         <div class="footer-heading footer2">
-                            <h3 class="footerheading">Tech Attribution</h3>
-                            <a class="footertext">Powered by TikWM API</a>
+                            <h3 class="footerheading">Company</h3>
+                            <a href="#about"class="footertext">About</a>
+                            <a href="license.html" class="footertext">License</a>
+                            <a href="policy.html" class="footertext">Privacy Policy</a>
+                            <a href="#faq" class="footertext">FAQ</a>
                         </div>
 
                         <div class="footer-heading footer3">
@@ -189,76 +193,7 @@
                 </div>
             </footer>
 
-            <script>
-                const tiktokForm = document.getElementById("tiktokForm");
-                const downloadBtn= document.getElementById("downloadBtn")
-
-                tiktokForm.addEventListener("submit", async function (event) {
-                    event.preventDefault();
-
-                    downloadBtn.disabled = true; //prevents another click while the request is being processed.
-                    downloadBtn.textContent = "Processing..."; //changes the visible button label.
-
-                    const linkInput = document.getElementById("user-input");
-                    const rawInput = linkInput.value;
-                    const tiktokUrl = rawInput.split("?")[0];
-
-                    try {
-                        const apiUrl = "https://www.tikwm.com/api/?url=" + encodeURIComponent(tiktokUrl) + "&hd=1";
-                        const response = await fetch(apiUrl);
-
-                        if (!response.ok) {
-                            throw new Error(`Request failed: HTTP ${response.status}`); //catches HTTP failures before trying to parse the response
-                        }
-
-                        let result; // creates a variable that can be declared later
-
-                        try {
-                            result = await response.json();
-                        } catch {
-                            throw new Error("The server returned an invalid response. Please try again.");
-                        }
-                        // 1. Check TikWM's API status
-                        if (result.code !== 0) {
-                            if (result.msg && result.msg.includes("URl parsing")) {
-                            throw new Error(result.msg || "That link couldn't be passed. Try copying it fresh from TIkTok and paste it again.");
-                            }
-                            throw new Error(result.msg || "We couldn't fetch that video.");
-                        }
-                        
-                        // 2. Check whether video data exists
-                        if (!result.data || typeof result.data !== "object") {
-                            throw new Error("The server returned incomplete video data. Please try again.");
-                        }
-
-                        // 3. Build the videoData object
-                                const videoData = {
-                                    title: result.data.title || "TikTok video",
-                                    cover: result.data.cover || "",
-                                    hdplay: result.data.hdplay || "",
-                                    play: result.data.play || "",
-                                    music: result.data.music || ""
-                                };
-
-                                if (!videoData.hdplay && !videoData.play && !videoData.music) {
-                                    throw new Error("No downloadable video or audio formats were found for this link.");
-                                }
-
-                                localStorage.setItem("tiktokVideoData", JSON.stringify(videoData));
-                                localStorage.removeItem("tiktokError");
-                                window.location.href = "download.html";
-                            }
-
-                            catch (error) {
-                                localStorage.setItem("tiktokError", error.message);
-                                window.location.href = "error.html";
-                                console.log(error.message)
-                            }
-                            
-                        })
-
-                        
-
+            <script src="./js/app.js">
             </script>
         </body>
     </html>

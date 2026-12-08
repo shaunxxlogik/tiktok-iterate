@@ -15,5 +15,12 @@ not know what we about. I pushed the code before I updated the devlogand surpris
 
 29-Nov-26
 
-Fixed a few layout issues on mobile and a addeda License paragraph, though not
+Fixed a few layout issues on mobile and a added a License paragraph, though not
 finished. Signing out.
+
+08-Dec-26
+
+Today I finished the License and terms page, I decided to have it separate from the index page.
+The JS is now separate from html to make it more organised, the footer is now injected on page load
+via JS excluding the index page. Last but not least, I changed the illustration I got online for free
+and used my own original illustrations.
