@@ -12,15 +12,16 @@ It depends on available domains. Signing off.
 
 Moving towards SEO, added a FAQ section and answered the question "What is dravio?" for users who might
 not know what we about. I pushed the code before I updated the devlogand surprisingly the wedsite did not update.
+Signing off.
 
 29-Nov-26
 
 Fixed a few layout issues on mobile and a added a License paragraph, though not
-finished. Signing out.
+finished. Signing off.
 
 08-Dec-26
 
 Today I finished the License and terms page, I decided to have it separate from the index page.
 The JS is now separate from html to make it more organised, the footer is now injected on page load
 via JS excluding the index page. Last but not least, I changed the illustration I got online for free
-and used my own original illustrations.
+and used my own original illustrations. Signing off.
